@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+
+# Transport Exchange Group x CodeRabbit, November 23rd, 2026.
+#
+# This is the small file for one repository. It keeps everything from the central file in your
+# "coderabbit" repository and adds what is specific to this repository: its own standards documents and
+# the defects your reviewers look for in its languages.
+#
+# Why it exists: a repository with no .coderabbit.yaml of its own takes its guideline documents from the
+# "coderabbit" repository. With this file in place, CodeRabbit reads this repository's own CLAUDE.md,
+# AGENTS.md and .claude/rules by default, plus the documents you name below.
+
+# 11/23: keeps every setting from the central file. Anything set in this file wins over the central value.
+inheritance: true
+
+knowledge_base:
+  code_guidelines:
+    # 11/23: you said each repository has its own Constitution file, and that it refers to other
+    # documents such as architecture and coding standards. CLAUDE.md is read by default; a Constitution
+    # under another name or folder is not, so it is named here. The form with "files" and "applyTo"
+    # makes a document govern the code it describes and not only the folder it sits in.
+    # 12/02: the code-standard skills under .opencode/skill. CLAUDE.md, AGENTS.md and
+    # .github/copilot-instructions.md are read by default. Process skills are left out.
+    filePatterns:
+      - files: ".opencode/skill/bd-software-architecture/SKILL.md"
+        applyTo: "lib/**,bdlogging_firebase/**"
+      - files: ".opencode/skill/bd-clean-code-writing/SKILL.md"
+        applyTo: "lib/**,bdlogging_firebase/**"
+      - files: ".opencode/skill/bd-project-conventions/SKILL.md"
+        applyTo: "**"
+      - files: ".opencode/skill/bd-tests-design/SKILL.md"
+        applyTo: "**/test/**"
+
+reviews:
+  # 11/23: you named Java, Python, Node, Angular, React and mobile. A block written from a language name
+  # is generic; a block written from the defects your reviewers catch is what improves a review.
+  # 12/02: no language block. This repository has no human review comments to base one on.
+  path_instructions: []
